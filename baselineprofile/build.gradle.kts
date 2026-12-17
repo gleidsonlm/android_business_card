@@ -1,7 +1,5 @@
 plugins {
     alias(libs.plugins.android.test)
-    // Required while android.builtInKotlin=false, otherwise the .kt sources are never compiled.
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.baselineprofile)
 }
 
@@ -14,11 +12,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-        }
-    }
 
     defaultConfig {
         minSdk = 31
